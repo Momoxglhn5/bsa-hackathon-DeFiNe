@@ -1,5 +1,9 @@
-# macOS
+# OS and editors
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
 
 # Secrets and local configuration
 .env
@@ -27,6 +31,12 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
 
 # Rust
 target/
