@@ -6,7 +6,7 @@ import networkx as nx
 from pydantic import Field
 
 from app.analytics.valuation import Valuation, value_position
-from app.graph.builder import as_networkx, build_graph, rpc_evidence
+from app.graph.builder import as_networkx, build_graph
 from app.graph.exposure import exposure
 from app.graph.propagation import propagate, healthy_fallback
 from app.models.evidence import ContractModel, EvidenceId, PreciseDecimal, UnitRatio

@@ -17,7 +17,7 @@ from fastapi.testclient import TestClient
 from app.analytics.dataset import AnalyticsSnapshot, load_snapshot
 from app.main import create_app
 from app.stress.monte_carlo.calibration import (MonteCarloDataUnavailable,
-    calibrate_oracle_volatility, select_oracle_series, sampling_targets)
+    calibrate_oracle_volatility, select_oracle_series)
 
 
 def validate(snapshot, strategy_id, position_id, *, assumed_volatility=None, num_paths=10000):

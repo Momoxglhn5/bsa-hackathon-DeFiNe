@@ -1,7 +1,7 @@
 """Separate PT research benchmarks with a frozen, rolling 14-day final test."""
 import argparse
 from dataclasses import replace
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal
 import hashlib
 from importlib.metadata import version
@@ -12,7 +12,7 @@ from time import perf_counter
 from .collect_pt_history import parse_daily_closes
 from backend.app.models.timeseries import TimeseriesDTO
 from .benchmark import HORIZONS, persistence, rolling_mean
-from .chronos2 import Chronos2Forecaster, evaluate
+from .chronos2 import evaluate
 from .series import DailySeries
 
 

@@ -16,7 +16,6 @@ from app.graph.builder import build_graph
 from app.main import DEFAULT_SNAPSHOT, create_app
 from app.models.evidence import DataMode, DataStatus, RelationStatus, RelationType, make_relation
 from app.models.strategy import StrategyDTO, StrategyStatus, make_strategy_id
-from app.models.timeseries import TimeseriesDTO
 from app.risk.scoring import current_risk
 from app.storage.parquet_store import ParquetStore
 from app.storage.sqlite_store import SqliteStore

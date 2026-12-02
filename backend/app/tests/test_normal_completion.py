@@ -12,7 +12,6 @@ from app.decision.carry import CarryAssumptions, estimate_carry
 from app.decision.closing import ClosingAssumptions, closing_plan
 from app.decision.exit_cost import evaluate_exit
 from app.main import DEFAULT_SNAPSHOT, create_app
-from app.models.timeseries import TimeseriesDTO
 from app.risk.scoring import current_risk
 from app.storage.parquet_store import SCHEMA, ParquetStore, observations_from_series, _to_table
 from app.tests.test_core_analytics import request, decision_input

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from time import sleep
 
-from .collect_pt_history import BACKEND, BASE_URL, parse_daily_closes
+from .collect_pt_history import BASE_URL, parse_daily_closes
 from app.adapters.ethereum_rpc import EthereumRpcClient, read_pendle_market_tokens
 from app.adapters.pendle_api import PendleApiClient
 from app.models.evidence import DataMode, EvidenceDTO, make_evidence_id

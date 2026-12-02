@@ -11,7 +11,7 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from app.analytics.dataset import AnalyticsSnapshot,load_snapshot
+from app.analytics.dataset import load_snapshot
 from app.analytics.service import AnalyticsService
 from app.analytics.valuation import value_position
 from app.decision.schemas import DecisionRequest

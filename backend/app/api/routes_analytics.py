@@ -14,7 +14,7 @@ from app.graph.builder import build_graph
 from app.graph.types import GraphDTO
 from app.graph.exposure import DependencyExposure, dependency_exposure
 from app.models.evidence import ContractModel, EvidenceDTO, UtcDatetime
-from app.risk.scoring import RiskResult, current_risk
+from app.risk.scoring import RiskResult
 from app.stress.schemas import SimulationRequest, SimulationResult
 from app.decision.schemas import DecisionRequest, DecisionResult
 from app.decision.carry import CarryAssumptions, CarryResult, estimate_carry

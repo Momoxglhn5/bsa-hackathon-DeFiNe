@@ -14,7 +14,6 @@ from pydantic import Field, StrictBool, StrictInt, model_validator
 
 from .evidence import (
     BlockNumber,
-    Bytes32,
     ChainScopedModel,
     ContractModel,
     DataStatus,
