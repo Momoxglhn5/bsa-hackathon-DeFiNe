@@ -9,3 +9,5 @@ pandas
 pyarrow
 pytest
 tenacity
+numpy
+eth-utils

@@ -147,7 +147,7 @@ npm --prefix frontend test
 npm --prefix frontend run build
 ```
 
-The forecasting tests use their own environment: `pip install -r ml/requirements-dev.txt`, then `pytest tests/ml -q`.
+The forecasting tests run in a separate CI job with their own environment: `pip install -r ml/requirements-dev.txt`, then `python -m pytest tests/ml -q`.
 
 ## Results & Demonstration
 
