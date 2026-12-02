@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1338" viewBox="0 0 600 1338" role="img" aria-labelledby="title desc">
+<title id="title">DeFiNe system architecture</title>
+<desc id="desc">Morpho, Pendle, Ethereum RPC and DefiLlama sources feed an ingestion pipeline that stores DTOs, evidence and time series in SQLite and Parquet. A FastAPI backend runs the dependency graph, risk index, stress scenarios, Monte Carlo and decision engine. A React app and an offline jury demo present the results. Pretrained forecasting models can feed the decision engine only through a validated bundle.</desc>
+<style>.dark{display:none}@media (prefers-color-scheme:dark){.light{display:none}.dark{display:inline}}</style>
+<g class="light">
+<rect x="0.5" y="0.5" width="599" height="1337" rx="22" fill="#f8fafc" stroke="#ccd9e7" stroke-width="1"/>
+<text x="36" y="66" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="700" fill="#102138" letter-spacing="-0.6" text-anchor="start">System architecture</text>
+<text x="36" y="102" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">Read-only: sourced data in,</text>
+<text x="36" y="128" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">conditional decisions out.</text>
+<text x="38" y="168" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#006a94" letter-spacing="1.6" text-anchor="start">SOURCES</text>
+<rect x="36" y="184" width="258" height="84" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="54" y="216" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Morpho API</text>
+<text x="54" y="242" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">markets · LLTV · oracle</text>
+<rect x="306" y="184" width="258" height="84" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="324" y="216" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Pendle API</text>
+<text x="324" y="242" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">PT markets · sized quotes</text>
+<rect x="36" y="280" width="258" height="84" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="54" y="312" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Ethereum RPC</text>
+<text x="54" y="338" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">eth_call proofs at a block</text>
+<rect x="306" y="280" width="258" height="84" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="324" y="312" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">DefiLlama</text>
+<text x="324" y="338" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">historical incident catalog</text>
+<path d="M300 374L300 400" stroke="#006a94" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M300 400L294.5 391L305.5 391Z" fill="#006a94"/>
+<text x="38" y="418" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#006a94" letter-spacing="1.6" text-anchor="start">DATA PIPELINE</text>
+<rect x="36" y="434" width="528" height="130" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="54" y="466" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Ingestion → Stores</text>
+<text x="54" y="492" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">collect · normalize · join by address</text>
+<text x="54" y="517" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">verify against sources, evidence on every value</text>
+<text x="54" y="542" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">SQLite (DTOs + evidence) · Parquet (series)</text>
+<path d="M300 574L300 600" stroke="#006a94" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M300 600L294.5 591L305.5 591Z" fill="#006a94"/>
+<text x="38" y="618" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#006a94" letter-spacing="1.6" text-anchor="start">CORE ANALYTICS · FASTAPI</text>
+<rect x="36" y="634" width="528" height="336" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<circle cx="60" cy="669" r="5" fill="#007ea9"/>
+<text x="78" y="672" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Dependency graph</text>
+<text x="78" y="695" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">NetworkX · failure propagation</text>
+<path d="M54 706H546" stroke="#ccd9e7" stroke-width="1"/>
+<circle cx="60" cy="733" r="5" fill="#007ea9"/>
+<text x="78" y="736" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Risk index</text>
+<text x="78" y="759" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">factors · coverage · confidence</text>
+<path d="M54 770H546" stroke="#ccd9e7" stroke-width="1"/>
+<circle cx="60" cy="797" r="5" fill="#007ea9"/>
+<text x="78" y="800" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Stress scenarios</text>
+<text x="78" y="823" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">oracle · minting · cross-chain</text>
+<path d="M54 834H546" stroke="#ccd9e7" stroke-width="1"/>
+<circle cx="60" cy="861" r="5" fill="#007ea9"/>
+<text x="78" y="864" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Monte Carlo</text>
+<text x="78" y="887" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">GBM oracle paths · VaR / ES</text>
+<path d="M54 898H546" stroke="#ccd9e7" stroke-width="1"/>
+<circle cx="60" cy="925" r="5" fill="#006a94"/>
+<text x="78" y="928" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#006a94" letter-spacing="0.0" text-anchor="start">Decision engine</text>
+<text x="78" y="951" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">carry · exit cost · STAY / EXIT</text>
+<path d="M300 980V1006" stroke="#5b7189" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M300 976L294.5 985L305.5 985Z" fill="#5b7189"/>
+<rect x="36" y="1014" width="528" height="100" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="54" y="1046" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Forecasting · ml/</text>
+<text x="54" y="1072" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">Chronos-2 · TimesFM 2.5 · Chronos-Bolt</text>
+<text x="54" y="1097" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">validated bundle → Predictive mode</text>
+<text x="38" y="1152" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#006a94" letter-spacing="1.6" text-anchor="start">INTERFACES</text>
+<rect x="36" y="1168" width="258" height="108" rx="14" fill="#ebf4fb" stroke="#006a94" stroke-width="1.2"/>
+<text x="54" y="1200" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#006a94" letter-spacing="0.0" text-anchor="start">React web app</text>
+<text x="54" y="1226" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">Explore · Simulate</text>
+<text x="54" y="1249" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">Decide · Graph</text>
+<rect x="306" y="1168" width="258" height="108" rx="14" fill="#ffffff" stroke="#ccd9e7" stroke-width="1.2"/>
+<text x="324" y="1200" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#102138" letter-spacing="0.0" text-anchor="start">Offline jury demo</text>
+<text x="324" y="1226" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">static HTML</text>
+<text x="324" y="1249" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#3c546d" letter-spacing="0.0" text-anchor="start">recorded replay</text>
+<text x="36" y="1308" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#5b7189" letter-spacing="0.0" text-anchor="start">Missing values stay null, never zero.</text>
+</g>
+<g class="dark">
+<rect x="0.5" y="0.5" width="599" height="1337" rx="22" fill="#0b1220" stroke="#2a425a" stroke-width="1"/>
+<text x="36" y="66" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="700" fill="#eff6ff" letter-spacing="-0.6" text-anchor="start">System architecture</text>
+<text x="36" y="102" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">Read-only: sourced data in,</text>
+<text x="36" y="128" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">conditional decisions out.</text>
+<text x="38" y="168" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="1.6" text-anchor="start">SOURCES</text>
+<rect x="36" y="184" width="258" height="84" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="54" y="216" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Morpho API</text>
+<text x="54" y="242" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">markets · LLTV · oracle</text>
+<rect x="306" y="184" width="258" height="84" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="324" y="216" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Pendle API</text>
+<text x="324" y="242" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">PT markets · sized quotes</text>
+<rect x="36" y="280" width="258" height="84" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="54" y="312" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Ethereum RPC</text>
+<text x="54" y="338" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">eth_call proofs at a block</text>
+<rect x="306" y="280" width="258" height="84" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="324" y="312" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">DefiLlama</text>
+<text x="324" y="338" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">historical incident catalog</text>
+<path d="M300 374L300 400" stroke="#7dd3fc" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M300 400L294.5 391L305.5 391Z" fill="#7dd3fc"/>
+<text x="38" y="418" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="1.6" text-anchor="start">DATA PIPELINE</text>
+<rect x="36" y="434" width="528" height="130" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="54" y="466" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Ingestion → Stores</text>
+<text x="54" y="492" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">collect · normalize · join by address</text>
+<text x="54" y="517" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">verify against sources, evidence on every value</text>
+<text x="54" y="542" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">SQLite (DTOs + evidence) · Parquet (series)</text>
+<path d="M300 574L300 600" stroke="#7dd3fc" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M300 600L294.5 591L305.5 591Z" fill="#7dd3fc"/>
+<text x="38" y="618" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="1.6" text-anchor="start">CORE ANALYTICS · FASTAPI</text>
+<rect x="36" y="634" width="528" height="336" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<circle cx="60" cy="669" r="5" fill="#71c7ed"/>
+<text x="78" y="672" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Dependency graph</text>
+<text x="78" y="695" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">NetworkX · failure propagation</text>
+<path d="M54 706H546" stroke="#2a425a" stroke-width="1"/>
+<circle cx="60" cy="733" r="5" fill="#71c7ed"/>
+<text x="78" y="736" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Risk index</text>
+<text x="78" y="759" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">factors · coverage · confidence</text>
+<path d="M54 770H546" stroke="#2a425a" stroke-width="1"/>
+<circle cx="60" cy="797" r="5" fill="#71c7ed"/>
+<text x="78" y="800" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Stress scenarios</text>
+<text x="78" y="823" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">oracle · minting · cross-chain</text>
+<path d="M54 834H546" stroke="#2a425a" stroke-width="1"/>
+<circle cx="60" cy="861" r="5" fill="#71c7ed"/>
+<text x="78" y="864" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Monte Carlo</text>
+<text x="78" y="887" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">GBM oracle paths · VaR / ES</text>
+<path d="M54 898H546" stroke="#2a425a" stroke-width="1"/>
+<circle cx="60" cy="925" r="5" fill="#7dd3fc"/>
+<text x="78" y="928" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#7dd3fc" letter-spacing="0.0" text-anchor="start">Decision engine</text>
+<text x="78" y="951" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">carry · exit cost · STAY / EXIT</text>
+<path d="M300 980V1006" stroke="#8aa0b8" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M300 976L294.5 985L305.5 985Z" fill="#8aa0b8"/>
+<rect x="36" y="1014" width="528" height="100" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="54" y="1046" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Forecasting · ml/</text>
+<text x="54" y="1072" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">Chronos-2 · TimesFM 2.5 · Chronos-Bolt</text>
+<text x="54" y="1097" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">validated bundle → Predictive mode</text>
+<text x="38" y="1152" font-family="Consolas, 'Liberation Mono', monospace" font-size="14" font-weight="700" fill="#7dd3fc" letter-spacing="1.6" text-anchor="start">INTERFACES</text>
+<rect x="36" y="1168" width="258" height="108" rx="14" fill="#142944" stroke="#7dd3fc" stroke-width="1.2"/>
+<text x="54" y="1200" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#7dd3fc" letter-spacing="0.0" text-anchor="start">React web app</text>
+<text x="54" y="1226" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">Explore · Simulate</text>
+<text x="54" y="1249" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">Decide · Graph</text>
+<rect x="306" y="1168" width="258" height="108" rx="14" fill="#111f32" stroke="#2a425a" stroke-width="1.2"/>
+<text x="324" y="1200" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="600" fill="#eff6ff" letter-spacing="0.0" text-anchor="start">Offline jury demo</text>
+<text x="324" y="1226" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">static HTML</text>
+<text x="324" y="1249" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="400" fill="#bdccde" letter-spacing="0.0" text-anchor="start">recorded replay</text>
+<text x="36" y="1308" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="400" fill="#8aa0b8" letter-spacing="0.0" text-anchor="start">Missing values stay null, never zero.</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+<title id="title">DeFiNe — DeFi Dependency Risk Analysis</title>
+<desc id="desc">Team project from the BSA Hackathon at EPFL, October 2026. Read-only risk analysis of Morpho Blue loans backed by Pendle principal tokens, from dependency discovery to conditional STAY or EXIT decisions.</desc>
+<rect x="0.5" y="0.5" width="1199" height="379" rx="22" fill="#0b1220" stroke="#2a425a" stroke-width="1"/>
+<g transform="translate(731 48)"><defs><pattern id="bgrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#263d56" stroke-width="1"/></pattern></defs>
+<rect x="0" y="0" width="420" height="284" rx="18" fill="#111f32" stroke="#2a425a" stroke-width="1"/>
+<rect x="1" y="1" width="418" height="282" rx="17" fill="url(#bgrid)"/>
+<path d="M114 154.0H126L138 92.0H150" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M114 154.0H126L138 217.0H150" fill="none" stroke="#2a425a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 92.0H260L288 42.0H300" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 92.0H260L288 92.0H300" fill="none" stroke="#2a425a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 92.0H260L288 142.0H300" fill="none" stroke="#2a425a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 217.0H260L288 192.0H300" fill="none" stroke="#2a425a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M248 217.0H260L288 242.0H300" fill="none" stroke="#2a425a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="137" width="96" height="34" rx="8" fill="#254560" stroke="#7dd3fc" stroke-width="1.5"/>
+<text x="66.0" y="159" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#7dd3fc" letter-spacing="1.2" text-anchor="middle">POSITION</text>
+<rect x="150" y="75" width="98" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="199.0" y="97" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">MORPHO</text>
+<rect x="150" y="200" width="98" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="199.0" y="222" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">PT</text>
+<rect x="293" y="18" width="116" height="48" rx="13" fill="none" stroke="#7dd3fc" stroke-width="1.5" opacity="0.35"/>
+<rect x="286" y="11" width="130" height="62" rx="18" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.15"/>
+<rect x="300" y="25" width="102" height="34" rx="8" fill="#254560" stroke="#7dd3fc" stroke-width="1.5"/>
+<text x="351.0" y="47" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#7dd3fc" letter-spacing="1.2" text-anchor="middle">ORACLE</text>
+<rect x="300" y="75" width="102" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="351.0" y="97" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">IRM</text>
+<rect x="300" y="125" width="102" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="351.0" y="147" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">USDC</text>
+<rect x="300" y="175" width="102" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="351.0" y="197" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">SY</text>
+<rect x="300" y="225" width="102" height="34" rx="8" fill="#142944" stroke="#2a425a" stroke-width="1.5"/>
+<text x="351.0" y="247" font-family="Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="700" fill="#bdccde" letter-spacing="1.2" text-anchor="middle">PENDLE</text></g>
+<rect x="56" y="61" width="30" height="3" rx="1.5" fill="#7dd3fc"/>
+<text x="99" y="70" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="700" fill="#7dd3fc" letter-spacing="2" text-anchor="start">BSA HACKATHON  /  EPFL</text>
+<text x="52" y="160" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="80" font-weight="700" fill="#eff6ff" letter-spacing="-2" text-anchor="start">DeFiNe</text>
+<text x="56" y="212" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="34" font-weight="600" fill="#eff6ff" letter-spacing="-0.5" text-anchor="start">DeFi Dependency Risk Analysis</text>
+<text x="56" y="258" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="23" font-weight="500" fill="#bdccde" letter-spacing="0.0" text-anchor="start">Morpho Blue  ·  Pendle PT  ·  STAY / EXIT decisions</text>
+<text x="56" y="302" font-family="Consolas, 'Liberation Mono', monospace" font-size="19" font-weight="700" fill="#7dd3fc" letter-spacing="0" text-anchor="start">Team project  /  October 2026</text>
+</svg>

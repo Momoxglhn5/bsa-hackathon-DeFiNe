@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 
 PY=backend/.venv/bin/python
 if [ ! -x "$PY" ]; then
-  echo "backend/.venv absent : suivre la section Développement du README." >&2
+  echo "backend/.venv missing: see Installation & Quick Start in README.md." >&2
   exit 1
 fi
 if [ ! -d frontend/node_modules ]; then

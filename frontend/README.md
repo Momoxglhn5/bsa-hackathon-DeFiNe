@@ -8,7 +8,7 @@ reste « Indisponible », jamais zéro. Aucun bouton n'exécute de transaction.
 ## Lancer la démo
 
 Prérequis : Node.js 22 ou supérieur, et le virtualenv backend décrit dans le
-[README racine](../README.md#développement).
+[README racine](../README.md#installation--quick-start).
 
 ```bash
 scripts/radar-dev.sh
