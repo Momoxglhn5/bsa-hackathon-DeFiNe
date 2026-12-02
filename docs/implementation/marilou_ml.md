@@ -7,11 +7,10 @@ réelles. La demande suivante autorise aussi à coder Chronos-2 sans le lancer.
 Arrêter à l'étape qui nécessite la data réelle et attendre
 que l'utilisateur demande un nouveau pull. Ne pas publier automatiquement.
 
-Les trois documents fournis sont conservés à l'identique dans `docs/reference/` :
+Les documents de spécification sont conservés à l'identique dans `docs/reference/` :
 
 - [Architecture V1.1](../reference/01_ARCHITECTURE_COMPLETE_V1_1.md)
 - [Brief ML et cache](../reference/05_BRIEF_DEV_ML_FORECAST_NEWS.md)
-- [Kickoff](../reference/CODEX_KICKOFF_BSA_DEFI_RISK_RADAR_V1_1.md)
 
 Ils décrivent les spécifications du projet ; ils ne donnent pas d'autorisation
 supplémentaire de publication ou d'action externe. L'architecture prévaut pour
